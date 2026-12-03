@@ -2,7 +2,7 @@
 
 Last reviewed: 3 December 2026
 
-Build first. Broadcast later.
+THE SHOW MUST GO ON
 
 ## Delivery stages
 
@@ -24,9 +24,9 @@ Build first. Broadcast later.
 | ------ | ----- | ---------------------------------------- | -------------- | -------- | ---------------------- |
 | OPS-01 | 0     | Local development environment            | 🟢 Done        | P3       |                        |
 | OPS-02 | 0     | GitHub repository and Genesis commit     | 🟢 Done        | P3       | OPS-01                 |
-| OPS-03 | 0     | Connect OPS Nostr signer                 | ⚪ Next To Do  | P2       | OPS-01                 |
-| OPS-04 | 0     | Publish ngit and GRASP repository        | ⚪ Next To Do  | P2       | OPS-02, OPS-03         |
-| OPS-05 | 0     | Configure Codex and ngit skills          | 🟠 In Progress | P1       | OPS-01                 |
+| OPS-03 | 0     | Connect OPS Nostr signer                 | 🟢 Done | P3 | OPS-01                 |
+| OPS-04 | 0     | Publish ngit and GRASP repository        | 🟠 In Progress | P1 | OPS-02, OPS-03         |
+| OPS-05 | 0     | Configure ChatGPT, Terminal and ngit workflow          | 🟠 In Progress | P1       | OPS-01                 |
 | OPS-06 | 0     | Public backlog and Kanban dashboard      | 🟢 Done        | P1       | OPS-02                 |
 | OPS-07 | 1     | Application scaffold and automated tests | 🟠 In Progress | P1       | OPS-05                 |
 | OPS-08 | 1     | Define OPS Nostr protocol                | ⚪ Next To Do  | P2       | OPS-03                 |
