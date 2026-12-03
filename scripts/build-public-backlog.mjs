@@ -1,6 +1,6 @@
 /* global process, console */
 // Original OPS implementation. No BitcoinWalk source or assets are included.
-import { readFile, mkdir, writeFile, rm } from "node:fs/promises";
+import { readFile, mkdir, writeFile, rm, copyFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -172,14 +172,14 @@ export function renderDashboard(backlog, dates, css, client) {
       )
       .join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ff701f"><meta name="description" content="Orange Pill Show public delivery backlog and Kanban dashboard"><title>OPS — Public backlog</title><style>${css}</style></head><body>
-<a class="skip" href="#backlog">Skip to backlog</a><header><div class="brand"><span class="mark" aria-hidden="true">o.</span><span>ORANGE<br>PILL SHOW</span></div><a href="https://github.com/0xRivers/orange-pill-show">GitHub mirror ↗</a></header>
-<main><div class="eyebrow">BUILD FIRST. BROADCAST LATER.</div><h1>Open work.<br><span>Visible progress.</span></h1><p class="lede">The public delivery backlog for Orange Pill Show.<br>Culture, creativity and human flourishing. Built in the open.</p><p class="reviewed">Last reviewed: ${e(backlog.reviewed)} · ${backlog.tickets.length} tickets</p>
+<a class="skip" href="#backlog">Skip to backlog</a><header><div class="brand"><img width="1536" height="1024" class="brand-logo" src="brand/orange-pill-show.png" alt="Orange Pill Show"></div><a href="https://github.com/0xRivers/orange-pill-show">GitHub mirror ↗</a></header>
+<main><div class="eyebrow">THE SHOW MUST GO ON</div><h1>Open work.<br><span>Visible progress.</span></h1><p class="lede">The public delivery backlog for Orange Pill Show.<br>Culture, creativity and human flourishing. Built in the open.</p><p class="reviewed">Last reviewed: ${e(backlog.reviewed)} · ${backlog.tickets.length} tickets</p>
 <div class="counters" aria-label="Status totals">${statuses.map((status) => `<button type="button" class="counter ${statusKey(status)}" data-counter="${status}" aria-pressed="false"><span>${status}</span><strong>${backlog.tickets.filter((t) => t.status === status).length}</strong></button>`).join("")}</div>
 <section id="backlog" aria-labelledby="backlog-heading"><div class="section-top"><h2 id="backlog-heading">Delivery board</h2><div class="views" role="group" aria-label="Dashboard view"><button type="button" id="kanban-view" aria-pressed="false">Kanban</button><button type="button" id="list-view" aria-pressed="true">List</button></div></div>
 <div class="filters"><label>Search<input id="search" type="search" placeholder="OPS-06, creator, artwork…"></label><label>Priority<select id="priority"><option value="">All priorities</option>${options(["P1", "P2", "P3"].map((p) => [p, p]))}</select></label><label>Stage<select id="stage"><option value="">All stages</option>${options(backlog.stages.map((s) => [s.number, `${s.number}. ${s.title}`]))}</select></label><label>Status<select id="status"><option value="">All statuses</option>${options(statuses.map((s) => [s, s]))}</select></label><button id="reset" type="button">Reset</button></div>
 <p id="results" role="status" aria-live="polite">${backlog.tickets.length} of ${backlog.tickets.length} tickets</p><p id="empty" hidden>No tickets match. Try another filter or reset.</p><div id="board" class="list"><div id="tickets">${cards}</div>${statuses.map((s) => `<section class="column ${statusKey(s)}" data-column="${s}" aria-label="${s}"><h3>${s} <span class="column-count"></span></h3><div class="column-items"></div></section>`).join("")}</div></section>
 <p class="note">P1: immediate work · P2: queued work · P3: later work or completed history.<br>Dates record committed tracker and description changes, not time spent coding. This board is read-only.</p></main>
-<footer><strong>OPS / PUBLIC BACKLOG</strong><a href="https://github.com/0xRivers/orange-pill-show/blob/main/docs/project-backlog.md">Maintained source ↗</a><span>GitHub is a secondary mirror. GRASP is the canonical forge.</span></footer><noscript><p>JavaScript is off. All tickets and descriptions remain available in list view.</p></noscript><script>${client}</script></body></html>`;
+<footer><strong>THE SHOW MUST GO ON</strong><a href="https://github.com/0xRivers/orange-pill-show/blob/main/docs/project-backlog.md">Maintained source ↗</a><span>GitHub is a secondary mirror. GRASP is the canonical forge.</span></footer><noscript><p>JavaScript is off. All tickets and descriptions remain available in list view.</p></noscript><script>${client}</script></body></html>`;
 }
 
 export async function build(root = process.cwd()) {
@@ -189,12 +189,15 @@ export async function build(root = process.cwd()) {
     readFile(resolve(root, "scripts/public-backlog.css"), "utf8"),
     readFile(resolve(root, "scripts/public-backlog-client.js"), "utf8"),
   ]);
+  const logo = resolve(root, "public/brand/orange-pill-show.png");
+  await readFile(logo); // Fail before replacing output if the official asset is missing.
   const backlog = parseBacklog(markdown, JSON.parse(descriptions));
   const html = renderDashboard(backlog, gitUpdates(root), css, client);
   validatePublicText(markdown + descriptions);
   const output = resolve(root, "public-backlog-dist");
   await rm(output, { recursive: true, force: true });
-  await mkdir(output, { recursive: true });
+  await mkdir(resolve(output, "brand"), { recursive: true });
+  await copyFile(logo, resolve(output, "brand/orange-pill-show.png"));
   await writeFile(resolve(output, "index.html"), html);
   await writeFile(resolve(output, ".nojekyll"), "");
   console.log(

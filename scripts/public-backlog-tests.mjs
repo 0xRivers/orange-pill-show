@@ -264,4 +264,11 @@ test("repository generator builds deterministically without copying private note
   assert.equal((html.match(/class="ticket /g) || []).length, 30);
   assert.ok(!html.includes("Acceptance policy"));
   assert.ok(html.includes("Orange Pill Show"));
+  assert.ok(html.includes('src="brand/orange-pill-show.png"'));
+  assert.ok(html.includes("<footer><strong>THE SHOW MUST GO ON</strong>"));
+  assert.ok(!/build first|broadcast later/i.test(html));
+  assert.deepEqual(
+    await readFile("public-backlog-dist/brand/orange-pill-show.png"),
+    await readFile("public/brand/orange-pill-show.png"),
+  );
 });

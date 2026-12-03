@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - public/brand/orange-pill-show.png
       - docs/project-backlog.md
       - docs/public-backlog-descriptions.json
       - scripts/build-public-backlog.mjs
@@ -12,6 +13,7 @@ on:
       - .github/workflows/backlog-pages.yml
   pull_request:
     paths:
+      - public/brand/orange-pill-show.png
       - docs/project-backlog.md
       - docs/public-backlog-descriptions.json
       - scripts/**

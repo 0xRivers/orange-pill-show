@@ -82,7 +82,7 @@ Never modify global Nostr identity settings.
 8. Bitcoin block advertising.
 9. AI production and broadcasting.
 
-Build first. Broadcast later.
+THE SHOW MUST GO ON
 
 ## Definition of done
 
@@ -112,3 +112,13 @@ Keep public copy free of private operational details and secrets. Review every
 published field; automated patterns are only a supplementary check.
 Keep OPS-06 In progress until the deployment workflow and public URL are verified.
 See docs/development-handover.md for acceptance evidence and recovery commands.
+
+## Official brand identity
+
+The official logo is `public/brand/orange-pill-show.png`. Use the original image
+without redrawing, recolouring, cropping, filters or replacing its neon glow.
+Preserve its intrinsic aspect ratio with responsive width and automatic height.
+The official slogan is **THE SHOW MUST GO ON**; use it in website branding and
+the public backlog footer. The backlog generator copies the original PNG bytes
+into public-backlog-dist/brand/ and Pages rebuilds when the source logo changes.
+Do not publish if the official source asset is missing.

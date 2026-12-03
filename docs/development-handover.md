@@ -114,3 +114,23 @@ No main application files, package files, private keys or unrelated skill files
 were staged. No production application deployment, Nostr broadcast, payment or
 global signer modification occurred. Remaining limitation: DOM tests passed,
 but physical browser/mobile visual inspection was unavailable.
+
+## Official branding update — 3 December 2026
+
+The supplied original logo was downloaded from
+https://blossom.jumble.social/b97bf75bd9fe7288212373b769b8bcac5b9342ba18cdd469cceecc36502a39b1.png.
+Its SHA-256 matches the content-addressed URL:
+`b97bf75bd9fe7288212373b769b8bcac5b9342ba18cdd469cceecc36502a39b1`.
+The 1536 × 1024 PNG is preserved byte for byte, including its black background,
+orange/white colours and neon glow. Responsive widths and automatic height
+preserve the complete image without cropping or filters.
+
+The official slogan is THE SHOW MUST GO ON, displayed on the dashboard and in
+its footer, and in the local application's branding. The Pages generator copies
+the PNG into brand/ and regression tests compare the original and emitted bytes.
+Changes to the logo trigger the Pages workflow. Tickets, priorities, statuses,
+dependencies and dashboard interactions are unchanged.
+
+The application source remains part of the pre-existing uncommitted scaffold;
+its branding was updated locally without including the rest of that work in the
+dashboard commit. Only the backlog dashboard is published by this workflow.
