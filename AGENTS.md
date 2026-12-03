@@ -115,10 +115,13 @@ See docs/development-handover.md for acceptance evidence and recovery commands.
 
 ## Official brand identity
 
-The official logo is `public/brand/orange-pill-show.png`. Use the original image
-without redrawing, recolouring, cropping, filters or replacing its neon glow.
-Preserve its intrinsic aspect ratio with responsive width and automatic height.
-The official slogan is **THE SHOW MUST GO ON**; use it in website branding and
-the public backlog footer. The backlog generator copies the original PNG bytes
-into public-backlog-dist/brand/ and Pages rebuilds when the source logo changes.
-Do not publish if the official source asset is missing.
+The source logo is `public/brand/orange-pill-show.png`; keep it unchanged.
+The approved transparent display variant is
+`public/brand/orange-pill-show-transparent.png`, created at the user's request.
+Use it without CSS recolouring, cropping, artificial shadows or outlines.
+Keep the orange/white lettering, Bitcoin symbol and neon border recognisable.
+Display at 176px wide on desktop and 128px on mobile with automatic height;
+use dark branding surfaces so white lettering stays readable.
+The official slogan is **THE SHOW MUST GO ON**.
+The backlog generator copies the transparent PNG into public-backlog-dist/brand/;
+Pages rebuilds on either logo change. Do not publish if the display asset is missing.

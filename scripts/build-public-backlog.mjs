@@ -172,7 +172,7 @@ export function renderDashboard(backlog, dates, css, client) {
       )
       .join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ff701f"><meta name="description" content="Orange Pill Show public delivery backlog and Kanban dashboard"><title>OPS — Public backlog</title><style>${css}</style></head><body>
-<a class="skip" href="#backlog">Skip to backlog</a><header><div class="brand"><img width="1536" height="1024" class="brand-logo" src="brand/orange-pill-show.png" alt="Orange Pill Show"></div><a href="https://github.com/0xRivers/orange-pill-show">GitHub mirror ↗</a></header>
+<a class="skip" href="#backlog">Skip to backlog</a><header><a class="brand" href="#backlog" aria-label="Orange Pill Show backlog"><img width="1774" height="887" class="brand-logo" src="brand/orange-pill-show-transparent.png" alt="Orange Pill Show"></a><a href="https://github.com/0xRivers/orange-pill-show">GitHub mirror ↗</a></header>
 <main><div class="eyebrow">THE SHOW MUST GO ON</div><h1>Open work.<br><span>Visible progress.</span></h1><p class="lede">The public delivery backlog for Orange Pill Show.<br>Culture, creativity and human flourishing. Built in the open.</p><p class="reviewed">Last reviewed: ${e(backlog.reviewed)} · ${backlog.tickets.length} tickets</p>
 <div class="counters" aria-label="Status totals">${statuses.map((status) => `<button type="button" class="counter ${statusKey(status)}" data-counter="${status}" aria-pressed="false"><span>${status}</span><strong>${backlog.tickets.filter((t) => t.status === status).length}</strong></button>`).join("")}</div>
 <section id="backlog" aria-labelledby="backlog-heading"><div class="section-top"><h2 id="backlog-heading">Delivery board</h2><div class="views" role="group" aria-label="Dashboard view"><button type="button" id="kanban-view" aria-pressed="false">Kanban</button><button type="button" id="list-view" aria-pressed="true">List</button></div></div>
@@ -189,7 +189,7 @@ export async function build(root = process.cwd()) {
     readFile(resolve(root, "scripts/public-backlog.css"), "utf8"),
     readFile(resolve(root, "scripts/public-backlog-client.js"), "utf8"),
   ]);
-  const logo = resolve(root, "public/brand/orange-pill-show.png");
+  const logo = resolve(root, "public/brand/orange-pill-show-transparent.png");
   await readFile(logo); // Fail before replacing output if the official asset is missing.
   const backlog = parseBacklog(markdown, JSON.parse(descriptions));
   const html = renderDashboard(backlog, gitUpdates(root), css, client);
@@ -197,7 +197,10 @@ export async function build(root = process.cwd()) {
   const output = resolve(root, "public-backlog-dist");
   await rm(output, { recursive: true, force: true });
   await mkdir(resolve(output, "brand"), { recursive: true });
-  await copyFile(logo, resolve(output, "brand/orange-pill-show.png"));
+  await copyFile(
+    logo,
+    resolve(output, "brand/orange-pill-show-transparent.png"),
+  );
   await writeFile(resolve(output, "index.html"), html);
   await writeFile(resolve(output, ".nojekyll"), "");
   console.log(

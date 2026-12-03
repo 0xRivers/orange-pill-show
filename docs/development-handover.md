@@ -134,3 +134,22 @@ dependencies and dashboard interactions are unchanged.
 The application source remains part of the pre-existing uncommitted scaffold;
 its branding was updated locally without including the rest of that work in the
 dashboard commit. Only the backlog dashboard is published by this workflow.
+
+## Transparent logo and compact placement
+
+At the user's request, a transparent display derivative was created using the
+built-in image editing tool. The original source PNG remains unchanged.
+Display asset: public/brand/orange-pill-show-transparent.png (1774 × 887 RGBA).
+Editing prompt: remove the black background and empty interior; preserve the
+ORANGE PILL SHOW lettering, orange/white palette, Bitcoin glyph and pill border;
+retain a restrained edge glow on a transparent canvas. Earlier edits with a
+translucent backdrop were rejected. Alpha inspection confirms fully transparent
+pixels in the selected variant.
+
+Both headers use a compact 176px logo, reduced to 128px on phones, without CSS
+filters, outlines or added shadows. The app header/footer use dark surfaces to
+maintain white-letter visibility; its footer logo is 144px. Aspect ratio remains
+automatic. The backlog generator copies the derivative unchanged and the Pages
+workflow triggers on changes to both the source and transparent assets.
+Original source hash remains b97bf75bd9fe7288212373b769b8bcac5b9342ba18cdd469cceecc36502a39b1.
+Physical browser/mobile visual inspection remains unverified.
