@@ -282,7 +282,7 @@ test("four workflow columns, counters and filters use the requested names and or
   const html = renderDashboard(backlog, new Map(), "", "");
   for (const attr of ["data-column", "data-counter"]) {
     assert.deepEqual(
-      [...html.matchAll(new RegExp(attr + '=\"([^\"]+)\"', "g"))].map(
+      [...html.matchAll(new RegExp(attr + '="([^"]+)"', "g"))].map(
         (match) => match[1],
       ),
       statuses,
