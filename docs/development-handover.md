@@ -95,3 +95,22 @@ Deployment verification and final acceptance are recorded below after publishing
 A browser surface is not currently connected; physical mobile layout and visual
 rendering need a browser check. DOM behavior can be exercised locally using the
 existing app's jsdom dependency, which is not required by the committed tests.
+
+## Deployment acceptance — 3 December 2026
+
+Implementation commit: `e2817bebab811d178e8a7acc9cde0cc7b0f7eb9b`.
+Pushed to the existing `origin` GitHub mirror on `main`.
+[Workflow run 47018531171](https://github.com/0xRivers/orange-pill-show/actions/runs/47018531171)
+concluded success for that exact SHA: regression tests, artifact build and Pages
+deployment all passed. Deployment completed at 02:18:11 UTC.
+
+The public URL https://0xrivers.github.io/orange-pill-show/ returned the OPS
+dashboard. Downloaded HTML matched the local committed generator output exactly,
+including 30 OPS tickets and Git-derived dates, with no BitcoinWalk branding.
+OPS-06 was marked Done only after that deployment and URL verification.
+The completion-record commit triggers another backlog-only deployment.
+
+No main application files, package files, private keys or unrelated skill files
+were staged. No production application deployment, Nostr broadcast, payment or
+global signer modification occurred. Remaining limitation: DOM tests passed,
+but physical browser/mobile visual inspection was unavailable.

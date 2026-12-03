@@ -27,7 +27,7 @@ Build first. Broadcast later.
 | OPS-03 | 0     | Connect OPS Nostr signer                 | ⚪ Planned     | P2       | OPS-01                 |
 | OPS-04 | 0     | Publish ngit and GRASP repository        | ⚪ Planned     | P2       | OPS-02, OPS-03         |
 | OPS-05 | 0     | Configure Codex and ngit skills          | 🟠 In progress | P1       | OPS-01                 |
-| OPS-06 | 0     | Public backlog and Kanban dashboard      | 🟠 In progress | P1       | OPS-02                 |
+| OPS-06 | 0     | Public backlog and Kanban dashboard      | 🟢 Done        | P1       | OPS-02                 |
 | OPS-07 | 1     | Application scaffold and automated tests | 🟠 In progress | P1       | OPS-05                 |
 | OPS-08 | 1     | Define OPS Nostr protocol                | ⚪ Planned     | P2       | OPS-03                 |
 | OPS-09 | 1     | Nsite and Blossom replication            | ⚪ Planned     | P2       | OPS-08                 |
