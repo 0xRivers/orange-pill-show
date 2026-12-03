@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { runInNewContext } from "node:vm";
 import {
+  statuses,
   parseBacklog,
   gitUpdates,
   renderDashboard,
@@ -165,7 +166,7 @@ test("dashboard filters combine, counters toggle, views preserve state and depen
       search: "ops-01 foundation",
     }),
     element({
-      status: "In progress",
+      status: "In Progress",
       priority: "P1",
       stage: "1",
       search: "ops-06 dashboard",
@@ -175,7 +176,7 @@ test("dashboard filters combine, counters toggle, views preserve state and depen
     t.id = ["OPS-01", "OPS-06"][i];
     t.inner = element();
   });
-  const statuses = ["In progress", "Planned", "Future", "Done", "Blocked"];
+  const statuses = ["Backlog", "Next To Do", "In Progress", "Done"];
   const counters = statuses.map((status) => element({ counter: status }));
   const columns = statuses.map((status) => {
     const e = element({ column: status });
@@ -273,4 +274,31 @@ test("repository generator builds deterministically without copying private note
     ),
     await readFile("public/brand/orange-pill-show-transparent.png"),
   );
+});
+
+test("four workflow columns, counters and filters use the requested names and order", () => {
+  assert.deepEqual(statuses, ["Backlog", "Next To Do", "In Progress", "Done"]);
+  const backlog = parseBacklog(source, descriptions);
+  const html = renderDashboard(backlog, new Map(), "", "");
+  for (const attr of ["data-column", "data-counter"]) {
+    assert.deepEqual(
+      [...html.matchAll(new RegExp(attr + '=\"([^\"]+)\"', "g"))].map(
+        (match) => match[1],
+      ),
+      statuses,
+    );
+  }
+  assert.equal(backlog.tickets[1].status, "In Progress");
+  for (const [oldName, newName] of [
+    ["Future", "Backlog"],
+    ["Planned", "Next To Do"],
+  ]) {
+    assert.equal(
+      parseBacklog(
+        source.replace("🟠 In progress | P1", oldName + " | P1"),
+        descriptions,
+      ).tickets[1].status,
+      newName,
+    );
+  }
 });

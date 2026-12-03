@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const statuses = ["In progress", "Planned", "Future", "Done", "Blocked"];
+export const statuses = ["Backlog", "Next To Do", "In Progress", "Done"];
 export const statusKey = (status) => status.toLowerCase().replaceAll(" ", "-");
 export const escapeHtml = (text) =>
   String(text).replace(
@@ -15,7 +15,14 @@ export const escapeHtml = (text) =>
         c
       ],
   );
-const cleanStatus = (text) => text.replace(/^[^A-Za-z]+/, "");
+const cleanStatus = (text) => {
+  const status = text.replace(/^[^A-Za-z]+/, "");
+  return (
+    { Future: "Backlog", Planned: "Next To Do", "In progress": "In Progress" }[
+      status
+    ] ?? status
+  );
+};
 const cells = (line) =>
   line
     .slice(1, -1)

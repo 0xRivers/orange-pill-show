@@ -153,3 +153,11 @@ automatic. The backlog generator copies the derivative unchanged and the Pages
 workflow triggers on changes to both the source and transparent assets.
 Original source hash remains b97bf75bd9fe7288212373b769b8bcac5b9342ba18cdd469cceecc36502a39b1.
 Physical browser/mobile visual inspection remains unverified.
+
+## Board workflow labels
+
+The four board columns, counters and status options are ordered Backlog →
+Next To Do → In Progress → Done. Backlog replaces Future; Next To Do replaces
+Planned. The generator accepts the former labels for compatibility but emits
+only the current labels. The maintained tracker uses the current labels.
+All 30 ticket IDs, descriptions, priorities and dependencies are preserved.

@@ -111,24 +111,21 @@ h1 span {
 }
 .counters {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin: 36px 0 48px;
 }
 .in-progress {
   --accent: #ff8c44;
 }
-.planned {
+.next-to-do {
   --accent: #fafafa;
 }
-.future {
+.backlog {
   --accent: #b5b5b5;
 }
 .done {
   --accent: #76e3a4;
-}
-.blocked {
-  --accent: #ff8e9b;
 }
 .counter {
   text-align: left;
@@ -284,7 +281,7 @@ h2 {
 }
 .kanban {
   display: grid;
-  grid-template-columns: repeat(5, minmax(240px, 1fr));
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
   gap: 16px;
   overflow-x: auto;
   align-items: start;
@@ -393,9 +390,6 @@ footer span {
   .counters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-bottom: 28px;
-  }
-  .counter:last-child {
-    grid-column: 1/-1;
   }
   .counter strong {
     font-size: 26px;
